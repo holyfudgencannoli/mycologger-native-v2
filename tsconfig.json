@@ -1,0 +1,22 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+        "@app": ["src/app"],
+        "@app/*": ["src/app/*"],
+        "@assets": ["assets"],
+        "@assets/*": ["assets/*"],
+        "@config": ["src/config"],
+        "@config/*": ["src/config/*"],
+        "@db": ["src/db"],
+        "@db/*": ["src/db/*"],
+        "@features": ["src/features"],
+        "@features/*": ["src/features/*"],
+        "@shared": ["src/shared"],
+        "@shared/*": ["src/shared/*"]
+      }
+    },
+}
