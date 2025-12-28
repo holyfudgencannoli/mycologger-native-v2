@@ -7,16 +7,31 @@
     "paths": {
         "@app": ["src/app"],
         "@app/*": ["src/app/*"],
-        "@assets": ["assets"],
-        "@assets/*": ["assets/*"],
+        "@assets": ["src/assets"],
+        "@assets/*": ["src/assets/*"],
         "@config": ["src/config"],
         "@config/*": ["src/config/*"],
+        "@constants": ["src/config/constants"],
+        "@constants/*": ["src/config/constants/*"],	
         "@db": ["src/db"],
         "@db/*": ["src/db/*"],
         "@features": ["src/features"],
         "@features/*": ["src/features/*"],
+        "@hooks": ["src/shared/hooks"],
+        "@hooks/*": ["src/shared/hooks/*"],
+        "@services": ["src/shared/services"],
+        "@services/*": ["src/shared/services/*"],  
         "@shared": ["src/shared"],
-        "@shared/*": ["src/shared/*"]
+        "@shared/*": ["src/shared/*"],
+        "@components": ["src/shared/components"],
+        "@components/*": ["src/shared/components/*"],
+        "@custom": ["custom_modules"],
+        "@custom/*": ["custom_modules/*"],
+        "@navigation": ["src/app/navigation"],
+        "@navigation/*": ["src/app/navigation/*"],
+        "@utils": ["src/shared/utils"],
+        "@utils/*": ["src/shared/utils/*"]
+      
       }
     },
 }

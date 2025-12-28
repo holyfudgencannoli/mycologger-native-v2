@@ -1,15 +1,16 @@
 {
   "expo": {
+    "jsEngine": "hermes",
     "name": "mycologger-native-v2",
     "slug": "mycologger-native-v2",
     "version": "2.0.0",
     "orientation": "portrait",
-    "icon": "@assets/icon.png",
+    "icon": "./src/assets/play_store_512.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "@assets/splash-icon.png",
-      "resizeMode": "contain",
+      "image": "./src/assets/icon.png",
+      "resizeMode": "cover",
       "backgroundColor": "#ffffff"
     },
     "ios": {
@@ -17,13 +18,14 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "@assets/adaptive-icon.png",
+        "foregroundImage": "./src/assets/ic_launcher_foreground.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true, 
+      "package": "com.holycannoli.mycologgernativev2"
     },
     "web": {
-      "favicon": "@assets/favicon.png"
+      "favicon": "./src/assets/ic_launcher_foreground.png"
     }
   }
 }

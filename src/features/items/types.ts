@@ -1,5 +1,6 @@
+import { iconTypes } from "@shared/components/bottom-tabs/types";
 
-export interface ItemType {
+export type ItemType = {
     id: number;
     name: string;
     category: string;
@@ -13,3 +14,10 @@ export interface ItemType {
     total_usage?: number;
     usage_unit?: string;		
 }
+
+
+
+export const tabs: {name: string, icon: iconTypes}[] = [
+    { name: "New Item", icon: "add-circle" },
+    { name: "New Purchase Log", icon: "receipt" },
+];

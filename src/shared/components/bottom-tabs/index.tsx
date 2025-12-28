@@ -1,70 +1,40 @@
-import * as React from 'react'
-import { View, Pressable, Text } from 'react-native'
-import {
-  useNavigationBuilder,
-  TabRouter,
-  createNavigatorFactory,
-} from '@react-navigation/native'
+import { View, Pressable, Text } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { iconTypes } from "./types";
 
-import Icon from 'react-native-vector-icons/Ionicons'
 
-function UnmountingBottomTabs({
-  initialRouteName,
-  children,
-  screenOptions,
-}) {
-  const { state, descriptors, navigation } = useNavigationBuilder(
-    TabRouter,
-    {
-      children,
-      screenOptions,
-      initialRouteName,
-    }
-  )
+    
+export function MyTabBar({ navigation, state, tabs }) {
 
-  const focusedRoute = state.routes[state.index]
 
   return (
-    <View style={{ flex: 1 }}>
-      {/* 🔥 Render ONLY the focused screen */}
-      <View style={{ flex: 1 }}>
-        {descriptors[focusedRoute.key].render()}
-      </View>
+    <View style={{
+      flexDirection: "row",
+      height: 125,
+      backgroundColor: "#50f",
+    //   alignItems: "center",
+    }}>
+      {tabs.map((tab: {name: string, icon: iconTypes}, index: number) => {
+        const isFocused = state.routes[state.index].name === tab.name;
 
-      {/* Bottom tab bar */}
-      <View
-        style={{
-          flexDirection: 'row',
-          borderTopWidth: 1,
-        }}
-      >
-        {state.routes.map((route, index) => {
-          const isFocused = state.index === index
-
-          const icon =
-            route.name === 'Home'
-              ? 'home'
-              : 'settings'
-
-          return (
-            <Pressable
-              key={route.key}
-              style={{ flex: 1, padding: 14 }}
-              onPress={() => navigation.navigate(route.name)}
-            >
-              <Icon
-                name={icon}
-                size={22}
-                color={isFocused ? 'blue' : 'gray'}
-              />
-              <Text>{route.name}</Text>
-            </Pressable>
-          )
-        })}
-      </View>
+        return (
+          <Pressable
+            key={index}
+            id={tab.name}
+            onPress={() => navigation.navigate(tab.name)}
+            style={{ flex: 1, alignItems: "center", padding: 10 }}
+          >
+            <Ionicons
+              name={tab.icon}
+              size={22}
+              color={isFocused ? "white" : "gray"}
+            />
+            <Text style={{ color: isFocused ? "white" : "gray" }}>
+              {tab.name}
+            </Text>
+          </Pressable>
+        );
+      })}
     </View>
-  )
+  );
 }
-
-export const createUnmountingBottomTabs =
-  createNavigatorFactory(UnmountingBottomTabs)
